@@ -10,7 +10,7 @@ Built with **HTML5 and CSS3 only** — no JavaScript, frameworks, templates, or 
 .
 ├── index.html          # Semantic page structure and real content
 ├── style.css           # Design system, layout, and responsive rules
-├── assets/
+├── images/
 │   └── portrait.jpg    # Original personal photograph (unmodified)
 └── README.md
 ```
@@ -19,7 +19,7 @@ Built with **HTML5 and CSS3 only** — no JavaScript, frameworks, templates, or 
 
 - Sticky header with wordmark and primary navigation
 - About section with portrait and introduction
-- Selected Work section with exactly three project cards
+- Projects section with exactly three project cards
 - Contact section with email, GitHub, and LinkedIn
 - Footer with back-to-top link
 
@@ -36,8 +36,9 @@ Then visit `http://localhost:8000`.
 ## Design notes
 
 - **Direction:** Editorial / Swiss print — hierarchy comes from typography, rules, and whitespace rather than gradients or decoration.
-- **Palette:** Warm paper `#F5F2EB`, near-black ink `#1C1B19`, muted text `#5A5751`, hairline rules `#D8D3C7`, and a single vermilion accent `#B8422A` used sparingly.
+- **Palette:** Warm paper `#F5F2EB`, card surface `#FAF8F4`, near-black ink `#1C1B19`, muted text `#5A5751`, hairline rules `#D8D3C7`, and a single burnt-orange accent `#B84A1E` used on card edges, indices, and links.
 - **Typography:** System stacks only — Georgia for display headings, system sans for body copy, monospace for section indices and labels.
+- **Projects:** Flex row of three cards with gap, padding, a subtle radius, a light shadow, and a small hover lift (disabled under `prefers-reduced-motion`).
 - **Accessibility:** Semantic landmarks, skip link, descriptive image `alt`, visible focus states, readable color contrast, and `prefers-reduced-motion` support.
 - **Responsive:** CSS Grid and Flexbox with breakpoints at 900px and 540px.
 
