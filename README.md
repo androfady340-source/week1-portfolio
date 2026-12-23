@@ -4,6 +4,8 @@ A single-page personal portfolio built for SkillMe Week 1: *"Your First Portfoli
 
 Built with **HTML5 and CSS3 only** — no JavaScript, frameworks, templates, or external dependencies (including web fonts).
 
+**Live demo:** https://week1-portfolio-rho.vercel.app
+
 ## Structure
 
 ```
