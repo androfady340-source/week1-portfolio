@@ -38,8 +38,8 @@ Then visit `http://localhost:8000`.
 
 ## Design notes
 
-- **Direction:** Editorial / Swiss print — hierarchy comes from typography, rules, and whitespace rather than gradients or decoration.
-- **Palette:** Warm paper `#F5F2EB`, card surface `#FAF8F4`, near-black ink `#1C1B19`, muted text `#5A5751`, hairline rules `#D8D3C7`, and a single burnt-orange accent `#B84A1E` used on card edges, indices, and links.
+- **Direction:** Framed editorial / Swiss print — thick near-black outer frame and solid black footer, bold typographic hero with an orange call-to-action, and an offset orange frame behind the portrait. No gradients or decorative noise.
+- **Palette:** Cream paper `#FAF0E5`, card surface `#FFF7EE`, near-black ink and frame `#0E0E0E`, muted text `#574E46`, hairline rules `#DCCDBD`, and a single burnt-orange accent `#B73717` used on the CTA, nav links, portrait offset, card edges, and contact panel.
 - **Typography:** System stacks only — Georgia for display headings, system sans for body copy, monospace for section indices and labels.
 - **Projects:** Flex row of three cards with uniform homepage screenshots, gap, padding, a subtle radius, a light shadow, and a small hover lift (disabled under `prefers-reduced-motion`).
 - **Accessibility:** Semantic landmarks, skip link, descriptive image `alt`, visible focus states, readable color contrast, and `prefers-reduced-motion` support.
