@@ -20,10 +20,11 @@ Built with **HTML5 and CSS3 only** — no JavaScript, frameworks, templates, or 
 
 ## What's included
 
-- Sticky header with wordmark and primary navigation
-- About section with portrait and introduction
-- Projects section with exactly three project cards
-- Contact section with email, GitHub, and LinkedIn
+- Sticky header with wordmark, primary navigation, and "Let's Talk" link
+- Hero introducing Andro Fady with circular orange portrait backdrop
+- About Me section with introduction and focus tags
+- Selected Work section with exactly three project cards
+- Contact section with email, GitHub, LinkedIn, and a "Send Message" link
 - Footer with back-to-top link
 
 ## Running locally
@@ -38,10 +39,10 @@ Then visit `http://localhost:8000`.
 
 ## Design notes
 
-- **Direction:** Framed editorial / Swiss print — thick near-black outer frame and solid black footer, bold typographic hero with an orange call-to-action, and an offset orange frame behind the portrait. No gradients or decorative noise.
-- **Palette:** Cream paper `#FAF0E5`, card surface `#FFF7EE`, near-black ink and frame `#0E0E0E`, muted text `#574E46`, hairline rules `#DCCDBD`, and a single burnt-orange accent `#B73717` used on the CTA, nav links, portrait offset, card edges, and contact panel.
-- **Typography:** System stacks only — Georgia for display headings, system sans for body copy, monospace for section indices and labels.
-- **Projects:** Flex row of three cards with uniform homepage screenshots, gap, padding, a subtle radius, a light shadow, and a small hover lift (disabled under `prefers-reduced-motion`).
+- **Direction:** Framed editorial / Swiss print — near-black outer frame and solid black footer, name-led bold hero with an orange circular backdrop behind the portrait, and numbered sections (`01 About Me`, `02 Selected Work`, `03 Contact`). No gradients or decorative noise.
+- **Palette:** Cream paper `#FAF0E5`, near-black ink and frame `#0E0E0E`, muted text `#574E46`, hairline rules `#E5D8CA`, and a single burnt-orange accent `#B73717` used on the circular backdrop, buttons, indices, and links.
+- **Typography:** System stacks only — Georgia for display headings, system sans for body copy, monospace for labels, tags, and buttons.
+- **Projects:** Flex row of three cards with uniform homepage screenshots, gap, subtle zoom on hover (disabled under `prefers-reduced-motion`), and orange "View Project" links.
 - **Accessibility:** Semantic landmarks, skip link, descriptive image `alt`, visible focus states, readable color contrast, and `prefers-reduced-motion` support.
 - **Responsive:** CSS Grid and Flexbox with breakpoints at 900px and 540px.
 
