@@ -7,6 +7,7 @@
   <title>Andro Fady — Full-Stack Vibe Coding</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23faf0e5'/%3E%3Ctext x='12' y='46' font-family='Georgia,serif' font-weight='bold' font-size='44' fill='%230e0e0e'%3EA%3C/text%3E%3Ccircle cx='52' cy='48' r='4' fill='%23b73717'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -14,7 +15,12 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="wordmark" href="#top">Andro Fady<span class="accent-dot" aria-hidden="true">.</span></a>
-      <nav class="site-nav" aria-label="Primary">
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="menu-bar" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Primary">
         <ul>
           <li><a href="#about">About</a></li>
           <li><a href="#projects">Work</a></li>
@@ -67,40 +73,8 @@
           <h2 class="block-title" id="projects-heading">Selected Work</h2>
         </div>
 
-        <div class="projects-grid">
-          <article class="project-card">
-            <figure class="project-preview">
-              <img src="images/vantera-erp.png" alt="Screenshot of the VANTERA ERP website homepage" width="1400" height="829" loading="lazy">
-            </figure>
-            <div class="project-body">
-              <h3 class="project-title">VANTERA ERP</h3>
-              <p class="project-desc">An integrated ERP platform designed to streamline business management, resources, and daily operations.</p>
-              <a class="project-link" href="https://vantera-erp-eight.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="View VANTERA ERP project (opens in a new tab)">View Project <span aria-hidden="true">&#8599;</span></a>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <figure class="project-preview">
-              <img src="images/dawami.png" alt="Screenshot of the DAWAMI website homepage" width="1400" height="829" loading="lazy">
-            </figure>
-            <div class="project-body">
-              <h3 class="project-title">DAWAMI</h3>
-              <p class="project-desc">A workforce management platform designed to organize employees, attendance, and daily business operations.</p>
-              <a class="project-link" href="https://dawami-woad.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="View DAWAMI project (opens in a new tab)">View Project <span aria-hidden="true">&#8599;</span></a>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <figure class="project-preview">
-              <img src="images/noir-auto-haus.png" alt="Screenshot of the NOIR AUTO HAUS website homepage" width="1400" height="829" loading="lazy">
-            </figure>
-            <div class="project-body">
-              <h3 class="project-title">NOIR AUTO HAUS</h3>
-              <p class="project-desc">An automotive showroom website designed to present vehicles and provide a digital showroom experience.</p>
-              <a class="project-link" href="https://noir-auto-haus.fadysgb2016.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="View NOIR AUTO HAUS project (opens in a new tab)">View Project <span aria-hidden="true">&#8599;</span></a>
-            </div>
-          </article>
-        </div>
+        <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter projects by category"></div>
+        <div class="projects-grid" id="projects-grid"></div>
       </div>
     </section>
 

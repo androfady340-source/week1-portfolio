@@ -1,13 +1,14 @@
 # Andro Fady Portfolio
 
-A single-page personal portfolio for Andro Fady — Full-Stack Vibe Coding. Built for SkillMe Week 1 ("Your First Portfolio Page with HTML & CSS"), featuring an About section, three real projects with homepage screenshots, and contact links.
+A single-page personal portfolio for Andro Fady — Full-Stack Vibe Coding. Built for SkillMe Week 1 and extended in Week 2 with a mobile-first responsive layout, a mobile navigation menu, and project cards rendered from a JavaScript array with category filters.
 
 ## Technologies
 
 - HTML5
-- CSS3
+- CSS3 (mobile-first media queries and CSS variables)
+- Vanilla JavaScript (DOM events, array rendering, category filters)
 
-No JavaScript, frameworks, templates, or external dependencies.
+No frameworks, templates, or external dependencies.
 
 ## Live website
 
@@ -28,6 +29,7 @@ python -m http.server 8000
 
 ```
 index.html   # Semantic HTML5 structure and content
-style.css    # CSS3 variables, layout, responsive styles, and hover states
+style.css    # CSS3 variables, mobile-first layout, and hover states
+script.js    # Projects array, renderProjects(), filters, and mobile menu
 images/      # Personal portrait and three project homepage screenshots
 ```
