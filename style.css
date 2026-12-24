@@ -1,4 +1,4 @@
-/* Andro Fady — Framed editorial portfolio
+/* Andro Fady — Framed editorial portfolio (mobile-first)
    Palette: cream paper, near-black frame, one restrained burnt-orange accent. */
 
 :root {
@@ -15,8 +15,8 @@
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --max-width: 1120px;
-  --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
-  --section-space: clamp(2rem, 4vw, 3.25rem);
+  --gutter: 1.25rem;
+  --section-space: 2rem;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --speed: 220ms;
@@ -31,12 +31,12 @@
 html {
   background: var(--frame);
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 7.5rem;
 }
 
 body {
   margin: 0;
-  border: clamp(0.75rem, 2.5vw, 1.5rem) solid var(--frame);
+  border: 0.625rem solid var(--frame);
   background-color: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
@@ -107,10 +107,12 @@ a {
 
 .header-inner {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 1.5rem;
-  min-height: 3.75rem;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+  min-height: 0;
 }
 
 .wordmark {
@@ -139,12 +141,15 @@ a {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  justify-content: space-between;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 0.75rem;
 }
 
 .site-nav ul {
   display: flex;
-  gap: clamp(1rem, 2.2vw, 1.75rem);
+  gap: 1rem;
 }
 
 .site-nav ul a {
@@ -238,7 +243,7 @@ a {
 .section {
   padding-block: var(--section-space);
   border-top: 1px solid var(--rule);
-  scroll-margin-top: 4.5rem;
+  scroll-margin-top: 7.5rem;
 }
 
 .section:first-child {
@@ -249,7 +254,7 @@ a {
   display: flex;
   align-items: baseline;
   gap: 1rem;
-  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  margin-bottom: 1.5rem;
 }
 
 .section-index {
@@ -261,7 +266,7 @@ a {
 
 .block-title {
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-size: 1.35rem;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.015em;
@@ -270,8 +275,8 @@ a {
 /* Hero: name-led introduction + circular orange portrait backdrop */
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-  gap: clamp(2rem, 5vw, 4rem);
+  grid-template-columns: 1fr;
+  gap: 2rem;
   align-items: center;
 }
 
@@ -286,7 +291,7 @@ a {
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 6.6vw, 5.25rem);
+  font-size: 2.75rem;
   font-weight: 700;
   line-height: 1.02;
   letter-spacing: -0.035em;
@@ -294,7 +299,7 @@ a {
 
 .hero-role {
   margin-top: 0.5rem;
-  font-size: clamp(1rem, 1.7vw, 1.2rem);
+  font-size: 1rem;
   font-weight: 600;
   color: var(--ink);
 }
@@ -303,7 +308,7 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  margin-top: 1.5rem;
 }
 
 .cta-secondary {
@@ -331,8 +336,8 @@ a {
 
 .portrait {
   position: relative;
-  justify-self: center;
-  width: min(100%, 14.5rem);
+  justify-self: start;
+  width: min(100%, 13.5rem);
   aspect-ratio: 1;
 }
 
@@ -369,8 +374,8 @@ a {
 /* 01 About Me */
 .about-detail {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4rem);
+  grid-template-columns: 1fr;
+  gap: 2rem;
   align-items: center;
 }
 
@@ -390,8 +395,8 @@ a {
 .about-tags {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem;
+  justify-content: flex-start;
+  gap: 0.75rem 1.25rem;
 }
 
 .about-tags li {
@@ -426,12 +431,13 @@ a {
 /* 02 Selected Work */
 .projects-grid {
   display: flex;
-  gap: clamp(1rem, 2.5vw, 1.75rem);
+  flex-direction: column;
+  gap: 1.75rem;
 }
 
 .project-card {
   display: flex;
-  flex: 1 1 0;
+  flex: none;
   flex-direction: column;
   min-width: 0;
   transition: transform var(--speed) var(--ease);
@@ -477,7 +483,7 @@ a {
 .project-title {
   margin-bottom: 0.4rem;
   font-family: var(--font-display);
-  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.2;
   transition: color var(--speed) var(--ease);
@@ -517,22 +523,22 @@ a {
 /* 03 Contact */
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
   align-items: center;
 }
 
 .contact-lead {
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  font-size: 1.4rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .contact-details {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.5rem 1.5rem;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
   align-items: center;
 }
 
@@ -583,9 +589,9 @@ a {
 }
 
 .contact-cta {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  align-self: center;
+  grid-column: 1;
+  grid-row: auto;
+  justify-self: start;
 }
 
 /* Footer: solid black band */
@@ -596,11 +602,12 @@ a {
 
 .footer-inner {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-block: clamp(1.75rem, 3vw, 2.5rem);
+  padding-block: 1.75rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.06em;
@@ -628,78 +635,134 @@ a {
   transform: translateY(-2px);
 }
 
-/* Responsive */
-@media (max-width: 900px) {
-  .hero-grid,
-  .about-detail,
-  .contact-grid {
-    grid-template-columns: 1fr;
+/* Tablet and up: fluid spacing and horizontal navigation */
+@media (min-width: 541px) {
+  :root {
+    --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
+    --section-space: clamp(2rem, 4vw, 3.25rem);
   }
 
-  .portrait {
-    justify-self: start;
-    width: min(100%, 13.5rem);
+  html {
+    scroll-padding-top: 4.5rem;
   }
 
-  .projects-grid {
-    flex-direction: column;
-    gap: 1.75rem;
-  }
-
-  .project-card {
-    flex: none;
-  }
-}
-
-@media (max-width: 540px) {
   body {
-    border-width: 0.625rem;
+    border-width: clamp(0.75rem, 2.5vw, 1.5rem);
   }
 
   .header-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
-    padding-block: 0.75rem;
-    min-height: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 0;
+    min-height: 3.75rem;
   }
 
   .site-nav {
-    width: 100%;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.75rem;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    width: auto;
+    gap: clamp(1.25rem, 2.5vw, 2.25rem);
   }
 
   .site-nav ul {
-    gap: 1rem;
+    gap: clamp(1rem, 2.2vw, 1.75rem);
   }
 
   .section {
-    scroll-margin-top: 7.5rem;
+    scroll-margin-top: 4.5rem;
+  }
+
+  .section-head {
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .block-title {
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  }
+
+  .hero-grid,
+  .about-detail {
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .hero-title {
+    font-size: clamp(2.75rem, 6.6vw, 5.25rem);
+  }
+
+  .hero-role {
+    font-size: clamp(1rem, 1.7vw, 1.2rem);
+  }
+
+  .hero-actions {
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
   }
 
   .about-tags {
-    justify-content: flex-start;
-    gap: 0.75rem 1.25rem;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .project-title {
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  }
+
+  .contact-grid {
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .contact-lead {
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
   }
 
   .contact-details {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem 1.5rem;
   }
 
   .contact-email,
-  .contact-social,
-  .contact-cta {
+  .contact-social {
     grid-column: 1;
-    grid-row: auto;
-    justify-self: start;
+    justify-self: stretch;
+  }
+
+  .contact-cta {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    justify-self: auto;
+    align-self: center;
   }
 
   .footer-inner {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
+    padding-block: clamp(1.75rem, 3vw, 2.5rem);
+  }
+}
+
+/* Desktop: two-column editorial grids and project cards in a row */
+@media (min-width: 901px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  }
+
+  .about-detail,
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .portrait {
+    justify-self: center;
+    width: min(100%, 14.5rem);
+  }
+
+  .projects-grid {
+    flex-direction: row;
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+  }
+
+  .project-card {
+    flex: 1 1 0;
   }
 }
 
