@@ -1,4 +1,4 @@
-/* Andro Fady — Week 2: mobile menu and data-driven project cards */
+/* Andro Fady — Week 2: mobile menu, data-driven cards, and animations */
 
 const projects = [
   {
@@ -31,8 +31,10 @@ const grid = document.querySelector("#projects-grid");
 const filterBar = document.querySelector("#filter-bar");
 const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector("#primary-nav");
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 let activeFilter = "All";
+let swapTimer;
 
 function renderFilters() {
   const categories = ["All", ...new Set(projects.flatMap(project => project.tags))];
@@ -43,13 +45,8 @@ function renderFilters() {
   `).join("");
 }
 
-function renderProjects(filter = "All") {
-  activeFilter = filter;
-  const matching = filter === "All"
-    ? projects
-    : projects.filter(project => project.tags.includes(filter));
-
-  grid.innerHTML = matching.map(project => `
+function buildCards(list) {
+  return list.map(project => `
     <article class="project-card">
       <figure class="project-preview">
         <img src="${project.image}" alt="${project.alt}" width="1400" height="829" loading="lazy">
@@ -62,8 +59,32 @@ function renderProjects(filter = "All") {
       </div>
     </article>
   `).join("");
+}
+
+function renderProjects(filter = "All", animate = true) {
+  activeFilter = filter;
+  const matching = filter === "All"
+    ? projects
+    : projects.filter(project => project.tags.includes(filter));
 
   renderFilters();
+  clearTimeout(swapTimer);
+
+  if (!animate || reducedMotionQuery.matches) {
+    grid.classList.remove("is-leaving");
+    grid.innerHTML = buildCards(matching);
+    return;
+  }
+
+  grid.classList.add("is-leaving");
+  swapTimer = setTimeout(() => {
+    grid.innerHTML = buildCards(matching);
+    grid.classList.remove("is-leaving");
+    grid.querySelectorAll(".project-card").forEach((card, index) => {
+      card.style.animationDelay = index * 55 + "ms";
+      card.classList.add("is-entering");
+    });
+  }, 180);
 }
 
 function closeMenu() {
@@ -97,9 +118,8 @@ const typingDots = document.querySelector(".typing-dots");
 
 if (aboutText && typingDots) {
   const words = aboutText.textContent.trim().split(/\s+/);
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (reducedMotion) {
+  if (reducedMotionQuery.matches) {
     typingDots.classList.add("is-done");
   } else {
     let index = 0;
@@ -118,6 +138,34 @@ if (aboutText && typingDots) {
         typingDots.classList.add("is-done");
       }
     }, 1100);
+  }
+}
+
+/* Scroll reveal for sections and supporting details */
+const revealItems = document.querySelectorAll("[data-reveal]");
+
+if (revealItems.length && !reducedMotionQuery.matches) {
+  document.documentElement.classList.add("has-reveal");
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+    revealItems.forEach(item => {
+      const siblings = [...item.parentElement.querySelectorAll("[data-reveal]")];
+      const index = siblings.indexOf(item);
+      if (index > 0) {
+        item.style.setProperty("--reveal-delay", index * 70 + "ms");
+      }
+      observer.observe(item);
+    });
+  } else {
+    revealItems.forEach(item => item.classList.add("is-visible"));
   }
 }
 

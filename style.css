@@ -96,6 +96,19 @@ a {
   padding-inline: var(--gutter);
 }
 
+/* Scroll reveal (activated only when JavaScript is running) */
+.has-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 650ms var(--ease), transform 650ms var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.has-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
 /* Header */
 .site-header {
   position: sticky;
@@ -132,6 +145,7 @@ a {
   display: inline-block;
   color: var(--accent);
   transition: transform var(--speed) var(--ease);
+  animation: soft-pulse 3.2s var(--ease) infinite;
 }
 
 .wordmark:hover .accent-dot {
@@ -314,6 +328,7 @@ a {
   font-size: 0.78rem;
   letter-spacing: 0.06em;
   color: var(--accent);
+  animation: soft-pulse 3.6s var(--ease) infinite;
 }
 
 .block-title {
@@ -416,6 +431,26 @@ a {
   30% {
     opacity: 1;
     transform: translateY(-4px);
+  }
+}
+
+@keyframes soft-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -542,6 +577,15 @@ a {
   border-radius: 50%;
   background: var(--accent);
   transition: transform var(--speed) var(--ease);
+  animation: soft-pulse 2.8s var(--ease) infinite;
+}
+
+.about-tags li:nth-child(2)::before {
+  animation-delay: 0.35s;
+}
+
+.about-tags li:nth-child(3)::before {
+  animation-delay: 0.7s;
 }
 
 .about-tags li:hover {
@@ -608,6 +652,16 @@ a {
 
 .project-card:hover {
   transform: translateY(-4px);
+}
+
+.project-card.is-entering {
+  animation: card-in 380ms var(--ease) backwards;
+}
+
+.projects-grid.is-leaving .project-card {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.985);
+  transition: opacity 180ms var(--ease), transform 180ms var(--ease);
 }
 
 .project-preview {
@@ -963,8 +1017,18 @@ a {
 
   .portrait::before,
   .portrait img,
-  .typing-dots span {
+  .typing-dots span,
+  .accent-dot,
+  .section-index,
+  .about-tags li::before,
+  .project-card.is-entering {
     animation: none;
+  }
+
+  .has-reveal [data-reveal],
+  .projects-grid.is-leaving .project-card {
+    opacity: 1;
+    transform: none;
   }
 
   .typing-dots {
