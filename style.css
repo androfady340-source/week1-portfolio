@@ -386,10 +386,21 @@ a {
   transform: translateY(-2px);
 }
 
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+    transform: translate(4%, 3%) scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: translate(10%, 6%) scale(1);
+  }
+}
+
 @keyframes portrait-in {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.94);
+    transform: translateY(8px) scale(0.92);
   }
   to {
     opacity: 1;
@@ -413,7 +424,6 @@ a {
   justify-self: start;
   width: min(100%, 13.5rem);
   aspect-ratio: 1;
-  animation: portrait-in 900ms var(--ease) backwards;
 }
 
 .portrait::before {
@@ -424,6 +434,7 @@ a {
   background: var(--accent);
   transform: translate(10%, 6%);
   transition: transform var(--speed) var(--ease);
+  animation: backdrop-in 650ms var(--ease) 100ms backwards;
 }
 
 .portrait:hover::before {
@@ -440,6 +451,7 @@ a {
   object-position: 50% 12%;
   background: var(--paper);
   transition: transform var(--speed) var(--ease);
+  animation: portrait-in 700ms var(--ease) 650ms backwards;
 }
 
 .portrait:hover img {
@@ -465,10 +477,20 @@ a {
 }
 
 .typing-dots {
-  display: inline-flex;
+  display: none;
   align-items: baseline;
   gap: 0.3rem;
   margin-left: 0.6rem;
+}
+
+.typing-dots.is-typing {
+  display: inline-flex;
+}
+
+.typing-dots.is-done {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 300ms var(--ease), visibility 300ms;
 }
 
 .typing-dots span {
@@ -939,9 +961,14 @@ a {
     transition-duration: 0.01ms !important;
   }
 
-  .portrait,
+  .portrait::before,
+  .portrait img,
   .typing-dots span {
     animation: none;
+  }
+
+  .typing-dots {
+    display: none;
   }
 
   .project-card:hover,

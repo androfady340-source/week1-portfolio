@@ -91,5 +91,35 @@ filterBar.addEventListener("click", event => {
   }
 });
 
+/* About Me: type the paragraph word by word, then hide the typing dots */
+const aboutText = document.querySelector("#about-text");
+const typingDots = document.querySelector(".typing-dots");
+
+if (aboutText && typingDots) {
+  const words = aboutText.textContent.trim().split(/\s+/);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reducedMotion) {
+    typingDots.classList.add("is-done");
+  } else {
+    let index = 0;
+    aboutText.textContent = "";
+    aboutText.setAttribute("aria-busy", "true");
+    typingDots.classList.add("is-typing");
+
+    setTimeout(function typeNextWord() {
+      index += 1;
+      aboutText.textContent = words.slice(0, index).join(" ");
+
+      if (index < words.length) {
+        setTimeout(typeNextWord, 75);
+      } else {
+        aboutText.removeAttribute("aria-busy");
+        typingDots.classList.add("is-done");
+      }
+    }, 1100);
+  }
+}
+
 console.log("Portfolio ready:", projects.length, "projects");
 renderProjects();
