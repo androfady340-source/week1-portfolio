@@ -112,7 +112,7 @@ if (aboutText && typingDots) {
       aboutText.textContent = words.slice(0, index).join(" ");
 
       if (index < words.length) {
-        setTimeout(typeNextWord, 75);
+        setTimeout(typeNextWord, 120);
       } else {
         aboutText.removeAttribute("aria-busy");
         typingDots.classList.add("is-done");
