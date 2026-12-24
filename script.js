@@ -117,38 +117,55 @@ const aboutText = document.querySelector("#about-text");
 const typingDots = document.querySelector(".typing-dots");
 
 if (aboutText && typingDots) {
-  const fullText = aboutText.textContent.trim();
-  const words = fullText.split(/\s+/);
+  const words = aboutText.textContent.trim().split(/\s+/);
 
   if (reducedMotionQuery.matches) {
     typingDots.classList.add("is-done");
   } else {
-    const startAt = Date.now() + 1100;
-    let index = 0;
+    /* Keep every word in the DOM so the paragraph never reflows while typing. */
     aboutText.textContent = "";
-    aboutText.setAttribute("aria-busy", "true");
+    const wordSpans = words.map((word, index) => {
+      const span = document.createElement("span");
+      span.className = "typed-word";
+      span.textContent = word;
+      aboutText.append(span);
+      if (index < words.length - 1) {
+        aboutText.append(document.createTextNode(" "));
+      }
+      return span;
+    });
+
+    /* 120ms per word, easing down to 60ms over the last 14 words so the end stays light. */
+    const wordTimes = [];
+    let time = Date.now() + 1100;
+    wordSpans.forEach((_, index) => {
+      wordTimes.push(time);
+      const remaining = wordSpans.length - 1 - index;
+      time += remaining < 14 ? 60 + Math.round((remaining / 14) * 60) : 120;
+    });
+
+    let shown = 0;
     typingDots.classList.add("is-typing");
 
     function finishTyping() {
       clearInterval(timer);
       clearTimeout(safety);
-      aboutText.textContent = fullText;
-      aboutText.removeAttribute("aria-busy");
+      wordSpans.forEach(span => span.classList.add("is-shown"));
       typingDots.classList.add("is-done");
     }
 
     const timer = setInterval(() => {
-      const shown = Math.min(words.length, Math.max(0, Math.floor((Date.now() - startAt) / 120) + 1));
-      if (shown > index) {
-        index = shown;
-        aboutText.textContent = words.slice(0, index).join(" ");
+      const now = Date.now();
+      while (shown < wordSpans.length && now >= wordTimes[shown]) {
+        wordSpans[shown].classList.add("is-shown");
+        shown += 1;
       }
-      if (index >= words.length) {
+      if (shown >= wordSpans.length) {
         finishTyping();
       }
-    }, 60);
+    }, 50);
 
-    const safety = setTimeout(finishTyping, 1100 + words.length * 120 + 1500);
+    const safety = setTimeout(finishTyping, wordTimes[wordTimes.length - 1] - Date.now() + 1200);
   }
 }
 

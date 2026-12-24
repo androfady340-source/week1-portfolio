@@ -552,6 +552,14 @@ a {
   color: var(--ink);
 }
 
+.typed-word {
+  opacity: 0;
+}
+
+.typed-word.is-shown {
+  opacity: 1;
+}
+
 .about-tags {
   display: flex;
   flex-wrap: wrap;
@@ -1026,7 +1034,8 @@ a {
   }
 
   .has-reveal [data-reveal],
-  .projects-grid.is-leaving .project-card {
+  .projects-grid.is-leaving .project-card,
+  .typed-word {
     opacity: 1;
     transform: none;
   }
