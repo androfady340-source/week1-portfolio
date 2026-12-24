@@ -117,27 +117,38 @@ const aboutText = document.querySelector("#about-text");
 const typingDots = document.querySelector(".typing-dots");
 
 if (aboutText && typingDots) {
-  const words = aboutText.textContent.trim().split(/\s+/);
+  const fullText = aboutText.textContent.trim();
+  const words = fullText.split(/\s+/);
 
   if (reducedMotionQuery.matches) {
     typingDots.classList.add("is-done");
   } else {
+    const startAt = Date.now() + 1100;
     let index = 0;
     aboutText.textContent = "";
     aboutText.setAttribute("aria-busy", "true");
     typingDots.classList.add("is-typing");
 
-    setTimeout(function typeNextWord() {
-      index += 1;
-      aboutText.textContent = words.slice(0, index).join(" ");
+    function finishTyping() {
+      clearInterval(timer);
+      clearTimeout(safety);
+      aboutText.textContent = fullText;
+      aboutText.removeAttribute("aria-busy");
+      typingDots.classList.add("is-done");
+    }
 
-      if (index < words.length) {
-        setTimeout(typeNextWord, 120);
-      } else {
-        aboutText.removeAttribute("aria-busy");
-        typingDots.classList.add("is-done");
+    const timer = setInterval(() => {
+      const shown = Math.min(words.length, Math.max(0, Math.floor((Date.now() - startAt) / 120) + 1));
+      if (shown > index) {
+        index = shown;
+        aboutText.textContent = words.slice(0, index).join(" ");
       }
-    }, 1100);
+      if (index >= words.length) {
+        finishTyping();
+      }
+    }, 60);
+
+    const safety = setTimeout(finishTyping, 1100 + words.length * 120 + 1500);
   }
 }
 
