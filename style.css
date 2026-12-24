@@ -1149,10 +1149,6 @@ a {
     gap: clamp(1rem, 2.2vw, 1.75rem);
   }
 
-  .section {
-    scroll-margin-top: 4.5rem;
-  }
-
   .section-head {
     margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
   }
