@@ -31,7 +31,7 @@
 html {
   background: var(--frame);
   scroll-behavior: smooth;
-  scroll-padding-top: 7.5rem;
+  scroll-padding-top: 4.5rem;
 }
 
 body {
@@ -153,7 +153,7 @@ a {
 }
 
 .menu-toggle {
-  display: inline-flex;
+  display: none;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -197,7 +197,7 @@ a {
 }
 
 .site-nav {
-  display: none;
+  display: flex;
   flex: 1 0 100%;
   flex-direction: column;
   align-items: flex-start;
@@ -206,9 +206,7 @@ a {
   border-top: 1px solid var(--rule);
 }
 
-.site-nav.open {
-  display: flex;
-}
+
 
 .site-nav ul {
   display: flex;
@@ -217,6 +215,10 @@ a {
   gap: 0.5rem;
   width: 100%;
 }
+
+.js .site-nav { display: none; }
+.js .site-nav.open { display: flex; }
+.js .menu-toggle { display: inline-flex; }
 
 .site-nav ul a {
   position: relative;
@@ -309,7 +311,6 @@ a {
 .section {
   padding-block: var(--section-space);
   border-top: 1px solid var(--rule);
-  scroll-margin-top: 7.5rem;
 }
 
 .section:first-child {
@@ -607,6 +608,7 @@ a {
 
 /* Filter controls */
 .filter-bar {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -614,6 +616,8 @@ a {
 }
 
 .filter-btn {
+  position: relative;
+  z-index: 1;
   padding: 0.45rem 0.9rem;
   border: 1px solid var(--rule);
   border-radius: 3px;
@@ -638,10 +642,29 @@ a {
 }
 
 .filter-btn.is-active {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: transparent;
+  border-color: transparent;
+  color: var(--paper);
+  transition: color 180ms var(--ease) 150ms, border-color var(--speed) var(--ease);
+}
+.filter-btn.is-active:hover,
+.filter-btn.is-active:focus-visible {
+  transform: none;
   color: var(--paper);
 }
+.filter-indicator {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-radius: 3px;
+  background: var(--ink);
+  pointer-events: none;
+  transition: left 380ms var(--ease), top 380ms var(--ease), width 380ms var(--ease), height 380ms var(--ease);
+}
+.filter-indicator.no-transition { transition: none; }
 
 /* 02 Selected Work */
 .projects-grid {
@@ -696,9 +719,12 @@ a {
   transition: transform 320ms var(--ease);
 }
 
-.project-card:hover .project-preview img {
-  transform: scale(1.035);
+.project-card:hover .project-preview img { transform: scale(1.035); }
+@keyframes screenshot-wipe {
+  from { clip-path: inset(0 100% 0 0); transform: scale(1.12); }
+  to { clip-path: inset(0); transform: scale(1); }
 }
+.project-preview img.is-wiping { animation: screenshot-wipe 700ms ease both; }
 
 .project-body {
   display: flex;
@@ -731,7 +757,8 @@ a {
 .project-link {
   align-self: flex-start;
   margin-top: auto;
-  padding-bottom: 0.15rem;
+  min-height: 24px;
+  padding-block: 0.15rem;
   border-bottom: 1px solid var(--accent);
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -804,6 +831,9 @@ a {
 }
 
 .contact-social a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--muted);
   text-decoration: none;
   border-bottom: 1px solid transparent;
@@ -1281,6 +1311,57 @@ a {
   .detail-index-item:hover,
   .detail-index-item:hover .detail-index-arrow,
   .detail-visual:hover img {
+    transform: none;
+  }
+}
+
+
+/* Mobile navigation layout and staggered entrance. */
+@media (max-width: 540px) {
+  .site-nav ul { gap: 0; counter-reset: mobile-nav; }
+  .site-nav ul li { width: 100%; counter-increment: mobile-nav; border-bottom: 1px solid var(--rule); }
+  .site-nav ul li a {
+    display: block;
+    padding-block: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  .site-nav ul li a::before {
+    content: "0" counter(mobile-nav);
+    display: inline-block;
+    margin-right: 0.85rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    vertical-align: middle;
+  }
+  .js .site-nav.open ul li,
+  .js .site-nav.open .nav-cta {
+    opacity: 0;
+    transform: translateX(-18px);
+    animation: mobile-menu-in 420ms var(--ease) forwards;
+  }
+  .js .site-nav.open ul li:nth-child(1) { animation-delay: 0ms; }
+  .js .site-nav.open ul li:nth-child(2) { animation-delay: 70ms; }
+  .js .site-nav.open ul li:nth-child(3) { animation-delay: 140ms; }
+  .js .site-nav.open .nav-cta { animation-delay: 210ms; }
+}
+@keyframes mobile-menu-in { to { opacity: 1; transform: translateX(0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: 450ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .filter-indicator,
+  .js .site-nav.open ul li,
+  .js .site-nav.open .nav-cta {
+    transition: none;
+    animation: none;
+    opacity: 1;
     transform: none;
   }
 }
