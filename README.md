@@ -12,7 +12,7 @@ No frameworks, templates, or external dependencies.
 
 ## Live website
 
-https://week1-portfolio-rho.vercel.app
+https://week1-portfolio-andro-df92.vercel.app
 
 ## Running locally
 
