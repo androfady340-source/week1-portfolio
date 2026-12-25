@@ -128,10 +128,9 @@ if (grid && filterBar) {
 
       const cards = gridEl.querySelectorAll(".repo-card");
       cards.forEach((card, i) => {
-        // Simple stack effect
-        const offset = i * 20; 
-        const scale = 1 - (i * 0.05);
-        card.style.transform = `translateY(${offset}px) scale(${scale})`;
+        // Stacked effect without scaling
+        const offset = i * 40; 
+        card.style.transform = `translateY(${offset}px)`;
       });
 
       ticking = false;
