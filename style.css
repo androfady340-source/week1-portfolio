@@ -1300,7 +1300,6 @@ body.dark .site-header,
 body.dark .site-footer {
   background: #0e0e0e;
 }
-body.dark .project-card,
 body.dark .repo-card {
   background: #1a1a1a;
   border-color: #2a2a2a;
