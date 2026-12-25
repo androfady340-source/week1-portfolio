@@ -102,7 +102,7 @@ if (grid && filterBar) {
   /* 3D Scroll Deck Animation matching reference design */
   let scrollDeckBound = false;
   function init3DScrollDeck() {
-    const gridEl = document.querySelector("#projects-grid");
+    const gridEl = document.querySelector("#repos-grid");
     if (!gridEl || reducedMotionQuery.matches) return;
 
     const configs = [
@@ -126,7 +126,7 @@ if (grid && filterBar) {
       const fanFactor = Math.sin(progress * Math.PI);
       const scaleFactor = Math.min(1, window.innerWidth / 700);
 
-      const cards = gridEl.querySelectorAll(".project-card");
+      const cards = gridEl.querySelectorAll(".repo-card");
       cards.forEach((card, i) => {
         if (card.matches(":hover")) return;
 
@@ -279,8 +279,6 @@ const languageFilter = document.querySelector("#language-filter");
 
 function applyTheme(theme) {
   document.body.classList.toggle("dark", theme === "dark");
-  const btn = document.querySelector("#theme-toggle");
-  if (btn) btn.textContent = theme === "dark" ? "☀️" : "🌙";
 }
 
 const savedTheme = localStorage.getItem("theme") || "light";
@@ -336,7 +334,8 @@ function renderRepos(filter = "All") {
     newCards.forEach(c => obs.observe(c));
   } else {
     newCards.forEach(c => c.classList.add("is-visible"));
-  }
+  init3DScrollDeck();
+}
 }
 
 function buildLanguageFilter() {
