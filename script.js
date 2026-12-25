@@ -261,10 +261,19 @@ function renderRepos(filter = "All") {
       <p class="repo-desc">${repo.description || "No description yet."}</p>
       <div class="repo-meta">
         <span class="repo-lang">${repo.language || "—"}</span>
-        <span class="repo-stars">⭐ ${repo.stargazers_count || 0}</span>
+        <span class="repo-stars">★ ${repo.stargazers_count || 0}</span>
       </div>
     </article>
   `).join("");
+  const newCards = reposGrid.querySelectorAll(".repo-card");
+  if ("IntersectionObserver" in window) {
+    const obs = new IntersectionObserver((entries, o) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-visible"); o.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    newCards.forEach(c => obs.observe(c));
+  } else {
+    newCards.forEach(c => c.classList.add("is-visible"));
+  }
 }
 
 function buildLanguageFilter() {
