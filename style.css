@@ -1336,23 +1336,21 @@ body.dark .repo-card {
 
 .repos-grid {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 2rem;
   padding: 4rem 0;
 }
 .repo-card {
-  position: sticky;
-  top: 100px;
-  width: 80%;
-  max-width: 500px;
+  position: static;
+  width: 100%;
+  max-width: none;
   background: var(--paper);
   border: 1px solid var(--rule);
   padding: 2rem;
   border-radius: 20px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-  margin-bottom: -200px;
+  margin-bottom: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
