@@ -128,17 +128,10 @@ if (grid && filterBar) {
 
       const cards = gridEl.querySelectorAll(".repo-card");
       cards.forEach((card, i) => {
-        if (card.matches(":hover")) return;
-
-        const cfg = configs[i % configs.length];
-        const tx = (cfg.x * fanFactor * scaleFactor).toFixed(2);
-        const ty = (cfg.y * fanFactor).toFixed(2);
-        const rz = (cfg.rz * fanFactor).toFixed(2);
-        const rx = (cfg.rx * fanFactor).toFixed(2);
-        const ry = (cfg.ry * fanFactor).toFixed(2);
-        const tz = (cfg.z * fanFactor).toFixed(2);
-
-        card.style.transform = `perspective(1200px) translate3d(${tx}px, ${ty}px, ${tz}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
+        // Simple stack effect
+        const offset = i * 20; 
+        const scale = 1 - (i * 0.05);
+        card.style.transform = `translateY(${offset}px) scale(${scale})`;
       });
 
       ticking = false;
