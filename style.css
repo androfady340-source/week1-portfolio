@@ -647,7 +647,11 @@ a {
 .projects-grid {
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 2.25rem;
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+  padding: 1.5rem 0;
 }
 
 .project-card {
@@ -655,11 +659,31 @@ a {
   flex: none;
   flex-direction: column;
   min-width: 0;
-  transition: transform var(--speed) var(--ease);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.08), 0 5px 15px -3px rgba(0, 0, 0, 0.04);
+  transform-style: preserve-3d;
+  transition: box-shadow 0.3s var(--ease), border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+  will-change: transform;
+}
+
+body.dark .project-card {
+  background: #161616;
+  border-color: #282828;
+  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.6);
 }
 
 .project-card:hover {
-  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 25px 55px -10px rgba(0, 0, 0, 0.18);
+  z-index: 10;
+  transform: perspective(1200px) translate3d(0, -6px, 40px) scale(1.02) !important;
+}
+
+body.dark .project-card:hover {
+  box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.8);
 }
 
 .project-card.is-entering {

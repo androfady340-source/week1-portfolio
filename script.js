@@ -76,6 +76,7 @@ if (grid && filterBar) {
     if (!animate || reducedMotionQuery.matches) {
       grid.classList.remove("is-leaving");
       grid.innerHTML = buildCards(matching);
+      init3DScrollDeck();
       return;
     }
 
@@ -87,6 +88,7 @@ if (grid && filterBar) {
         card.style.animationDelay = index * 55 + "ms";
         card.classList.add("is-entering");
       });
+      init3DScrollDeck();
     }, 180);
   }
 
@@ -96,6 +98,67 @@ if (grid && filterBar) {
       renderProjects(button.dataset.filter);
     }
   });
+
+  /* 3D Scroll Deck Animation matching reference design */
+  let scrollDeckBound = false;
+  function init3DScrollDeck() {
+    const gridEl = document.querySelector("#projects-grid");
+    if (!gridEl || reducedMotionQuery.matches) return;
+
+    const configs = [
+      { x: -65, y: -25, rz: -11, rx: 14, ry: -8, z: 30 },
+      { x: 65,  y: 0,   rz: 10,  rx: 10, ry: 8,  z: 0 },
+      { x: -45, y: 25,  rz: -7,  rx: 12, ry: -6, z: -30 },
+      { x: 50,  y: 50,  rz: 8,   rx: 8,  ry: 7,  z: -60 }
+    ];
+
+    let ticking = false;
+
+    function updateCards() {
+      const rect = gridEl.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+
+      const totalDist = windowHeight + rect.height;
+      const currentPos = windowHeight - rect.top;
+      let progress = currentPos / totalDist;
+      progress = Math.max(0, Math.min(1, progress));
+
+      const fanFactor = Math.sin(progress * Math.PI);
+      const scaleFactor = Math.min(1, window.innerWidth / 700);
+
+      const cards = gridEl.querySelectorAll(".project-card");
+      cards.forEach((card, i) => {
+        if (card.matches(":hover")) return;
+
+        const cfg = configs[i % configs.length];
+        const tx = (cfg.x * fanFactor * scaleFactor).toFixed(2);
+        const ty = (cfg.y * fanFactor).toFixed(2);
+        const rz = (cfg.rz * fanFactor).toFixed(2);
+        const rx = (cfg.rx * fanFactor).toFixed(2);
+        const ry = (cfg.ry * fanFactor).toFixed(2);
+        const tz = (cfg.z * fanFactor).toFixed(2);
+
+        card.style.transform = `perspective(1200px) translate3d(${tx}px, ${ty}px, ${tz}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
+      });
+
+      ticking = false;
+    }
+
+    function requestUpdate() {
+      if (!ticking) {
+        requestAnimationFrame(updateCards);
+        ticking = true;
+      }
+    }
+
+    if (!scrollDeckBound) {
+      window.addEventListener("scroll", requestUpdate, { passive: true });
+      window.addEventListener("resize", requestUpdate, { passive: true });
+      scrollDeckBound = true;
+    }
+
+    updateCards();
+  }
 
   renderProjects();
 }
