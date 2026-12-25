@@ -197,5 +197,75 @@ if (revealItems.length && !reducedMotionQuery.matches) {
   }
 }
 
+/* Week 3: GitHub repos + dark mode */
+const GITHUB_USERNAME = "androfady340-source";
+const reposGrid = document.querySelector("#repos-grid");
+const languageFilter = document.querySelector("#language-filter");
+
+function applyTheme(theme) {
+  document.body.classList.toggle("dark", theme === "dark");
+  const btn = document.querySelector("#theme-toggle");
+  if (btn) btn.textContent = theme === "dark" ? "☀️" : "🌙";
+}
+
+const savedTheme = localStorage.getItem("theme") || "light";
+applyTheme(savedTheme);
+
+const themeToggle = document.querySelector("#theme-toggle");
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const next = document.body.classList.contains("dark") ? "light" : "dark";
+    localStorage.setItem("theme", next);
+    applyTheme(next);
+  });
+}
+
+let allRepos = [];
+async function loadRepos() {
+  if (!reposGrid) return;
+  reposGrid.innerHTML = '<p class="repos-loading">Loading...</p>';
+  try {
+    const res = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos`);
+    if (!res.ok) throw new Error("Failed to fetch repos");
+    const data = await res.json();
+    allRepos = data.sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0));
+    renderRepos();
+    buildLanguageFilter();
+  } catch (err) {
+    reposGrid.innerHTML = '<p class="repos-error">Could not load repositories right now. Please try again later.</p>';
+  }
+}
+
+function renderRepos(filter = "All") {
+  if (!reposGrid) return;
+  const list = filter === "All" ? allRepos : allRepos.filter(r => r.language === filter);
+  if (!list.length) {
+    reposGrid.innerHTML = '<p class="repos-empty">No repositories found.</p>';
+    return;
+  }
+  reposGrid.innerHTML = list.map(repo => `
+    <article class="repo-card">
+      <h3 class="repo-name"><a href="${repo.html_url}" target="_blank" rel="noopener noreferrer">${repo.name}</a></h3>
+      <p class="repo-desc">${repo.description || "No description yet."}</p>
+      <div class="repo-meta">
+        <span class="repo-lang">${repo.language || "—"}</span>
+        <span class="repo-stars">⭐ ${repo.stargazers_count || 0}</span>
+      </div>
+    </article>
+  `).join("");
+}
+
+function buildLanguageFilter() {
+  if (!languageFilter) return;
+  const langs = [...new Set(allRepos.map(r => r.language).filter(Boolean))];
+  languageFilter.innerHTML = '<option value="All">All</option>' + langs.map(l => `<option value="${l}">${l}</option>`).join("");
+}
+
+if (languageFilter) {
+  languageFilter.addEventListener("change", e => renderRepos(e.target.value));
+}
+
+loadRepos();
+
 console.log("Portfolio ready:", projects.length, "projects");
 renderProjects();

@@ -26,7 +26,8 @@
           <li><a href="#projects">Work</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
-        <a class="nav-cta" href="#contact">Let's Talk <span aria-hidden="true">&#8599;</span></a>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+       <a class="nav-cta" href="#contact">Let's Talk <span aria-hidden="true">&#8599;</span></a>
       </nav>
     </div>
   </header>
@@ -81,10 +82,28 @@
       </div>
     </section>
 
-    <section class="section contact" id="contact" aria-labelledby="contact-heading">
+    <section class="section repos" id="repos" aria-labelledby="repos-heading">
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="section-index" aria-hidden="true">03</span>
+          <h2 class="block-title" id="repos-heading">My GitHub Repos</h2>
+        </div>
+        <div class="repos-filter" data-reveal>
+          <label for="language-filter">Filter by language:</label>
+          <select id="language-filter" class="language-filter">
+            <option value="All">All</option>
+          </select>
+        </div>
+        <div class="repos-grid" id="repos-grid" data-reveal>
+          <p class="repos-loading">Loading...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-index" aria-hidden="true">04</span>
           <h2 class="block-title" id="contact-heading">Contact</h2>
         </div>
 
