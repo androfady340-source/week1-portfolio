@@ -1360,83 +1360,70 @@ body.dark .repo-card {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 4rem 0;
+  padding: 5rem 0;
   overflow: visible;
 }
 .puzzle-layout {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: repeat(2, 1fr);
-  gap: 16px; /* Space between pieces */
-  max-width: 460px;
+  gap: 24px; /* Increased gap for a cleaner, high-end look */
+  max-width: 500px;
   width: 100%;
 }
 .puzzle-card {
   position: relative;
-  background: #12121a;
-  border: 2px solid #38bdf8;
-  padding: 3rem 1.5rem;
+  background: #0f1115;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  padding: 3.5rem 1.5rem;
   text-decoration: none;
   color: #fff;
-  transition: transform 0.3s var(--ease), z-index 0s, box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
-/* Neon Glows for individual pieces */
-.card-github { border-color: #38bdf8; box-shadow: 0 0 20px rgba(56, 189, 248, 0.2); }
-.card-linkedin { border-color: #ec4899; box-shadow: 0 0 20px rgba(236, 72, 153, 0.2); }
-.card-email { border-color: #a855f7; box-shadow: 0 0 20px rgba(168, 85, 247, 0.2); }
-.card-send { border-color: #f97316; box-shadow: 0 0 20px rgba(249, 115, 22, 0.2); }
+/* Luxury Neon Glows & Individual Notches */
+.card-github { border-color: #38bdf8; box-shadow: 0 0 20px rgba(56, 189, 248, 0.15); }
+.card-linkedin { border-color: #ec4899; box-shadow: 0 0 20px rgba(236, 72, 153, 0.15); }
+.card-email { border-color: #a855f7; box-shadow: 0 0 20px rgba(168, 85, 247, 0.15); }
+.card-send { border-color: #f97316; box-shadow: 0 0 20px rgba(249, 115, 22, 0.15); }
 
-/* The Tabs (Notches) with Neon Color */
+/* The Tabs (Notches) - Ultra smooth curves */
 .puzzle-tab {
-  position: absolute;
-  width: 44px;
-  height: 44px;
-  background: inherit;
-  border: 2px solid inherit;
-  border-radius: 50%;
-  z-index: 2;
-}
-.card-github .puzzle-tab { border-color: #38bdf8; border-left: none; }
-.card-linkedin .puzzle-tab { border-color: #ec4899; border-top: none; }
-.card-email .puzzle-tab { border-color: #a855f7; }
-.card-email .tab-top { border-bottom: none; }
-.card-email .tab-right { border-left: none; }
-
-.tab-right {
-  right: -23px;
-  top: 50%;
-  transform: translateY(-50%);
-}
-.tab-bottom {
-  bottom: -23px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-.tab-top {
-  top: -23px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-/* The Holes (Cutouts) */
-.puzzle-hole {
   position: absolute;
   width: 48px;
   height: 48px;
-  background: #0e0e0e; /* Page background in dark */
-  border: 2px solid inherit;
+  background: inherit;
+  border: 1.5px solid inherit;
+  border-radius: 50%;
+  z-index: 2;
+}
+.card-github .puzzle-tab { border-color: #38bdf8; border-left: none; right: -25px; top: 50%; transform: translateY(-50%); }
+.card-linkedin .puzzle-tab { border-color: #ec4899; border-top: none; bottom: -25px; left: 50%; transform: translateX(-50%); }
+.card-email .puzzle-tab { border-color: #a855f7; }
+.card-email .tab-top { border-bottom: none; top: -25px; left: 50%; transform: translateX(-50%); }
+.card-email .tab-right { border-left: none; right: -25px; top: 50%; transform: translateY(-50%); }
+
+/* The Holes (Cutouts) - Sharp & Clean */
+.puzzle-hole {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: var(--paper); 
+  border: 1.5px solid inherit;
   border-radius: 50%;
   z-index: 1;
 }
-.card-linkedin .hole-left { border-color: #ec4899; left: -25px; top: 50%; transform: translateY(-50%); }
-.card-send .hole-left { border-color: #f97316; left: -25px; top: 50%; transform: translateY(-50%); }
-.card-send .hole-top { border-color: #f97316; top: -25px; left: 50%; transform: translateX(-50%); }
+body.dark .puzzle-hole { background: #0e0e0e; }
+
+.card-linkedin .hole-left { border-color: #ec4899; left: -26px; top: 50%; transform: translateY(-50%); }
+.card-send .hole-left { border-color: #f97316; left: -26px; top: 50%; transform: translateY(-50%); }
+.card-send .hole-top { border-color: #f97316; top: -26px; left: 50%; transform: translateX(-50%); }
 
 .puzzle-content {
   position: relative;
@@ -1444,42 +1431,49 @@ body.dark .repo-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.8rem;
+  gap: 1rem;
 }
-.card-github svg { fill: #38bdf8; filter: drop-shadow(0 0 5px #38bdf8); }
-.card-linkedin svg { fill: #ec4899; filter: drop-shadow(0 0 5px #ec4899); }
-.card-email svg { fill: #a855f7; filter: drop-shadow(0 0 5px #a855f7); }
-.card-send svg { fill: #f97316; filter: drop-shadow(0 0 5px #f97316); }
+.puzzle-card svg {
+  width: 34px;
+  height: 34px;
+  transition: transform 0.4s var(--ease);
+}
+.card-github svg { fill: #38bdf8; filter: drop-shadow(0 0 8px #38bdf8); }
+.card-linkedin svg { fill: #ec4899; filter: drop-shadow(0 0 8px #ec4899); }
+.card-email svg { fill: #a855f7; filter: drop-shadow(0 0 8px #a855f7); }
+.card-send svg { fill: #f97316; filter: drop-shadow(0 0 8px #f97316); }
 
 .puzzle-card span {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.9);
 }
 
-/* Card Specific Styling */
-.card-github { border-radius: 20px 20px 5px 20px; }
-.card-linkedin { border-radius: 20px 20px 20px 5px; }
-.card-email { border-radius: 20px 5px 20px 20px; }
-.card-send { border-radius: 5px 20px 20px 20px; }
-
-/* Hover effects */
+/* Hover effects - Elegant & Non-pixelated */
 .puzzle-card:hover {
-  transform: scale(1.05) translateY(-5px);
+  transform: translateY(-8px) scale(1.02);
   z-index: 10;
+  border-color: #fff;
 }
-.card-github:hover { box-shadow: 0 0 35px rgba(56, 189, 248, 0.5); }
-.card-linkedin:hover { box-shadow: 0 0 35px rgba(236, 72, 153, 0.5); }
-.card-email:hover { box-shadow: 0 0 35px rgba(168, 85, 247, 0.5); }
-.card-send:hover { box-shadow: 0 0 35px rgba(249, 115, 22, 0.5); }
+.card-github:hover { box-shadow: 0 15px 40px rgba(56, 189, 248, 0.4); }
+.card-linkedin:hover { box-shadow: 0 15px 40px rgba(236, 72, 153, 0.4); }
+.card-email:hover { box-shadow: 0 15px 40px rgba(168, 85, 247, 0.4); }
+.card-send:hover { box-shadow: 0 15px 40px rgba(249, 115, 22, 0.4); }
 
-/* Force dark theme look regardless of body class for this section if needed, 
-   but let's keep it responsive to dark mode setting */
-body:not(.dark) .puzzle-hole { background: var(--paper); }
-body:not(.dark) .puzzle-card { background: #fff; color: #0e0e0e; }
+.puzzle-card:hover svg {
+  transform: scale(1.15) rotate(-5deg);
+}
+
+body:not(.dark) .puzzle-card {
+  background: #ffffff;
+  color: #0e0e0e;
+  border-width: 2px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
 body:not(.dark) .puzzle-card span { color: #0e0e0e; }
+
 
 
 
