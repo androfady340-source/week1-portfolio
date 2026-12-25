@@ -1367,76 +1367,76 @@ body.dark .repo-card {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: repeat(2, 1fr);
-  gap: 4px; /* Tiny gap to let the interlocking shapes overlap slightly */
-  max-width: 440px;
+  gap: 16px; /* Space between pieces */
+  max-width: 460px;
   width: 100%;
 }
 .puzzle-card {
   position: relative;
-  background: var(--paper);
-  border: 2px solid var(--accent);
+  background: #12121a;
+  border: 2px solid #38bdf8;
   padding: 3rem 1.5rem;
   text-decoration: none;
-  color: var(--ink);
-  transition: transform 0.3s var(--ease), z-index 0s, box-shadow 0.3s var(--ease);
+  color: #fff;
+  transition: transform 0.3s var(--ease), z-index 0s, box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
 }
 
-/* The Tabs (Notches) */
+/* Neon Glows for individual pieces */
+.card-github { border-color: #38bdf8; box-shadow: 0 0 20px rgba(56, 189, 248, 0.2); }
+.card-linkedin { border-color: #ec4899; box-shadow: 0 0 20px rgba(236, 72, 153, 0.2); }
+.card-email { border-color: #a855f7; box-shadow: 0 0 20px rgba(168, 85, 247, 0.2); }
+.card-send { border-color: #f97316; box-shadow: 0 0 20px rgba(249, 115, 22, 0.2); }
+
+/* The Tabs (Notches) with Neon Color */
 .puzzle-tab {
   position: absolute;
-  width: 50px;
-  height: 50px;
+  width: 44px;
+  height: 44px;
   background: inherit;
-  border: 2px solid var(--accent);
+  border: 2px solid inherit;
   border-radius: 50%;
   z-index: 2;
 }
+.card-github .puzzle-tab { border-color: #38bdf8; border-left: none; }
+.card-linkedin .puzzle-tab { border-color: #ec4899; border-top: none; }
+.card-email .puzzle-tab { border-color: #a855f7; }
+.card-email .tab-top { border-bottom: none; }
+.card-email .tab-right { border-left: none; }
+
 .tab-right {
-  right: -25px;
+  right: -23px;
   top: 50%;
   transform: translateY(-50%);
-  border-left: none;
 }
 .tab-bottom {
-  bottom: -25px;
+  bottom: -23px;
   left: 50%;
   transform: translateX(-50%);
-  border-top: none;
 }
 .tab-top {
-  top: -25px;
+  top: -23px;
   left: 50%;
   transform: translateX(-50%);
-  border-bottom: none;
 }
 
 /* The Holes (Cutouts) */
 .puzzle-hole {
   position: absolute;
-  width: 54px;
-  height: 54px;
-  background: var(--paper); /* Matches page background to look like a hole */
-  border: 2px solid var(--accent);
+  width: 48px;
+  height: 48px;
+  background: #0e0e0e; /* Page background in dark */
+  border: 2px solid inherit;
   border-radius: 50%;
   z-index: 1;
 }
-.hole-left {
-  left: -27px;
-  top: 50%;
-  transform: translateY(-50%);
-  box-shadow: inset -5px 0 10px rgba(0,0,0,0.05);
-}
-.hole-top {
-  top: -27px;
-  left: 50%;
-  transform: translateX(-50%);
-  box-shadow: inset 0 5px 10px rgba(0,0,0,0.05);
-}
+.card-linkedin .hole-left { border-color: #ec4899; left: -25px; top: 50%; transform: translateY(-50%); }
+.card-send .hole-left { border-color: #f97316; left: -25px; top: 50%; transform: translateY(-50%); }
+.card-send .hole-top { border-color: #f97316; top: -25px; left: 50%; transform: translateX(-50%); }
 
 .puzzle-content {
   position: relative;
@@ -1446,48 +1446,41 @@ body.dark .repo-card {
   align-items: center;
   gap: 0.8rem;
 }
-.puzzle-card svg {
-  width: 32px;
-  height: 32px;
-  fill: var(--accent);
-}
+.card-github svg { fill: #38bdf8; filter: drop-shadow(0 0 5px #38bdf8); }
+.card-linkedin svg { fill: #ec4899; filter: drop-shadow(0 0 5px #ec4899); }
+.card-email svg { fill: #a855f7; filter: drop-shadow(0 0 5px #a855f7); }
+.card-send svg { fill: #f97316; filter: drop-shadow(0 0 5px #f97316); }
+
 .puzzle-card span {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: #fff;
 }
 
 /* Card Specific Styling */
-.card-github { border-radius: 15px 0 0 15px; }
-.card-linkedin { border-radius: 0 15px 15px 0; }
-.card-email { border-radius: 15px 0 0 15px; }
-.card-send { 
-  background: var(--accent); 
-  color: #fff; 
-  border-radius: 0 15px 15px 15px;
-}
-.card-send .puzzle-hole { background: var(--paper); } /* Keep hole transparent to background */
-.card-send svg { fill: #fff; }
+.card-github { border-radius: 20px 20px 5px 20px; }
+.card-linkedin { border-radius: 20px 20px 20px 5px; }
+.card-email { border-radius: 20px 5px 20px 20px; }
+.card-send { border-radius: 5px 20px 20px 20px; }
 
 /* Hover effects */
 .puzzle-card:hover {
-  transform: scale(1.05);
+  transform: scale(1.05) translateY(-5px);
   z-index: 10;
-  box-shadow: 0 15px 40px rgba(183, 55, 23, 0.2);
 }
+.card-github:hover { box-shadow: 0 0 35px rgba(56, 189, 248, 0.5); }
+.card-linkedin:hover { box-shadow: 0 0 35px rgba(236, 72, 153, 0.5); }
+.card-email:hover { box-shadow: 0 0 35px rgba(168, 85, 247, 0.5); }
+.card-send:hover { box-shadow: 0 0 35px rgba(249, 115, 22, 0.5); }
 
-body.dark .puzzle-card {
-  background: #111;
-  border-color: #ff6b4a;
-  color: #fff;
-}
-body.dark .puzzle-card svg { fill: #ff6b4a; }
-body.dark .puzzle-tab { border-color: #ff6b4a; }
-body.dark .puzzle-hole { background: #0e0e0e; border-color: #ff6b4a; }
-body.dark .card-send { background: #ff6b4a; color: #000; }
-body.dark .card-send svg { fill: #000; }
-body.dark .card-send:hover { background: #faf0e5; }
+/* Force dark theme look regardless of body class for this section if needed, 
+   but let's keep it responsive to dark mode setting */
+body:not(.dark) .puzzle-hole { background: var(--paper); }
+body:not(.dark) .puzzle-card { background: #fff; color: #0e0e0e; }
+body:not(.dark) .puzzle-card span { color: #0e0e0e; }
+
 
 
 
